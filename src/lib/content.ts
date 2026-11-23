@@ -34,6 +34,14 @@ export const homeFaqs = [
     q: "Teklif almak için ne gerekiyor?",
     a: "Etkinlik tarihi, mekân tipi, yaklaşık ürün adedi ve kullanım amacınızı iletişim formu üzerinden paylaşmanız yeterlidir.",
   },
+  {
+    q: "Sitede robot ışık fiyatı neden yazmıyor?",
+    a: "Döviz, stok ve adet liste fiyatını çabuk eskittiği için fiyat yayınlanmaz. Güncel satın alma teklifi iletişim formundan çıkar.",
+  },
+  {
+    q: "17R veya 19R beam hangisi?",
+    a: "Bu adlar yaklaşık 350–440W beam sınıfını anlatır. Kapalı mekân için Beam King 380, yağmura açık sahne için IP66 Beam King IP bakılır. Philips 17R ampul olarak satılmaz.",
+  },
 ];
 
 export const useCases = [

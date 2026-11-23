@@ -1,3 +1,4 @@
+import { keywordHubs } from "@/lib/keyword-hubs";
 import { products } from "@/lib/products";
 import { getAllBlogPosts } from "@/lib/blog";
 import { glossaryTerms } from "@/lib/glossary";
@@ -96,6 +97,16 @@ export function buildSearchIndex(): SearchItem[] {
       href: `/projeler/${project.slug}`,
       group: "project",
       haystack: [project.venue, project.city, String(project.year)].join(" "),
+    });
+  }
+
+  for (const hub of keywordHubs) {
+    items.push({
+      title: hub.h1,
+      description: hub.seoDescription,
+      href: hub.path,
+      group: "page",
+      haystack: hub.keywords.join(" "),
     });
   }
 

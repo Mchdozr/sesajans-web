@@ -10,7 +10,7 @@ import { comparisons } from "@/lib/comparisons";
 import { glossaryTerms } from "@/lib/glossary";
 import { keywordHubPaths } from "@/lib/seo-keywords";
 
-const STATIC_LAST_MODIFIED = new Date("2026-07-27");
+const STATIC_LAST_MODIFIED = new Date("2026-11-23");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
@@ -43,11 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         path === ""
           ? 1
           : path.includes("sahne-aydinlatma") ||
-              path === "/robot-isik" ||
-              path === "/robot-isik-fiyat" ||
-              path === "/sahne-isigi" ||
-              path === "/molfez" ||
-              path === "/dj-aydinlatma"
+              keywordHubPaths.includes(path as (typeof keywordHubPaths)[number])
             ? 0.9
             : 0.8,
     })),

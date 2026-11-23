@@ -37,6 +37,7 @@ export function buildMetadata({
       },
       types: {
         "application/rss+xml": `${site.url}/feed.xml`,
+        "text/plain": `${site.url}/llms.txt`,
       },
     },
     verification,
@@ -80,6 +81,7 @@ const brandLogoImageObject = {
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${site.url}/#organization`,
   name: site.brand,
   alternateName: site.name,
   url: site.url,
@@ -91,10 +93,6 @@ export const organizationJsonLd = {
   email: site.email,
   foundingDate: String(site.foundedYear),
   sameAs: [site.social.instagram, site.social.linkedin, site.social.youtube],
-  areaServed: {
-    "@type": "Country",
-    name: "Türkiye",
-  },
   knowsAbout: [
     "Profesyonel sahne aydınlatma",
     "Moving head robot ışık satın alma",
@@ -111,6 +109,32 @@ export const organizationJsonLd = {
     "DMX512 aydınlatma sistemleri",
     "Sahne aydınlatma proje teklifi",
     "Profesyonel sahne ışığı üretici tedarik",
+    "17R ve 19R sınıfı beam moving head",
+    "Dış mekan IP65 ve IP66 robot ışık",
+    "Strobe ışık satın alma",
+    "LED bar fiyat teklifi",
+    "Düğün salonu sahne ışığı",
+    "Sahne aydınlatma kiralama ve satın alma",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.phone,
+    email: site.email,
+    contactType: "sales",
+    availableLanguage: ["Turkish", "English"],
+    areaServed: "TR",
+    url: `${site.url}/iletisim`,
+  },
+  areaServed: [
+    { "@type": "Country", name: "Türkiye" },
+    { "@type": "City", name: "İstanbul" },
+    { "@type": "City", name: "Ankara" },
+    { "@type": "City", name: "İzmir" },
+    { "@type": "City", name: "Antalya" },
+    { "@type": "City", name: "Bursa" },
+    { "@type": "City", name: "Adana" },
+    { "@type": "City", name: "Gaziantep" },
+    { "@type": "City", name: "Kocaeli" },
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -141,7 +165,9 @@ export const organizationJsonLd = {
 
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": `${site.url}/#localbusiness`,
+  parentOrganization: { "@id": `${site.url}/#organization` },
   name: site.brand,
   alternateName: site.name,
   url: site.url,
@@ -152,6 +178,8 @@ export const localBusinessJsonLd = {
   email: site.email,
   foundingDate: String(site.foundedYear),
   priceRange: "$$",
+  hasMap: site.addressUrl,
+  areaServed: organizationJsonLd.areaServed,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.addressLine,
@@ -177,6 +205,7 @@ export const localBusinessJsonLd = {
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${site.url}/#website`,
   name: site.brand,
   alternateName: site.name,
   url: site.url,
@@ -195,6 +224,24 @@ export const websiteJsonLd = {
     "query-input": "required name=search_term_string",
   },
 };
+
+export function webPageJsonLd(page: { title: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    description: page.description,
+    url: `${site.url}${page.path}`,
+    inLanguage: "tr-TR",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".geo-answer", "h1"],
+    },
+  };
+}
 
 export function breadcrumbJsonLd(items: ReadonlyArray<{ name: string; path: string }>) {
   return {
@@ -228,21 +275,29 @@ export function productJsonLd(product: {
   slug: string;
   category?: string;
   keywords?: string[];
+  specs?: ReadonlyArray<{ label: string; value: string }>;
 }) {
   const about =
     product.keywords?.map((name) => ({ "@type": "Thing" as const, name })) ?? [];
+  const additionalProperty =
+    product.specs?.map((spec) => ({
+      "@type": "PropertyValue" as const,
+      name: spec.label,
+      value: spec.value,
+    })) ?? [];
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${site.url}/urunler/${product.slug}#product`,
     name: product.name,
     description: product.description,
     image: `${site.url}${product.image}`,
     sku: product.slug,
     mpn: product.slug,
-    brand: { "@type": "Brand", name: site.brand },
-    manufacturer: { "@type": "Organization", name: site.brand },
+    brand: { "@id": `${site.url}/#organization`, name: site.brand },
     category: product.category,
+    ...(additionalProperty.length ? { additionalProperty } : {}),
     ...(about.length ? { about } : {}),
     audience: {
       "@type": "BusinessAudience",

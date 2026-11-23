@@ -112,6 +112,14 @@ export function ProductDetailContent({ slug }: { slug: string }) {
             </Reveal>
 
             <Reveal delay={0.1}>
+              {locale === "tr" && (
+                <aside className="geo-answer mb-6 rounded-2xl border border-brand/30 bg-brand/5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                    Kısa cevap
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink">{product.buyerAnswer}</p>
+                </aside>
+              )}
               <h2 className="font-display text-2xl font-bold text-ink">{t.productDetail.whatIs}</h2>
               <p className="mt-3 leading-relaxed text-ink-muted">{product.localizedIntro}</p>
               <ul className="mt-6 space-y-3">

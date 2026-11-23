@@ -68,6 +68,10 @@ export const keywordHubs: KeywordHub[] = [
         a: "Watt, LED/lamba tipi, IP sınıfı, zoom/gobo/prizma özellikleri ve adet. Güncel fiyat için proje detayınızla teklif alın.",
       },
       {
+        q: "17R veya 19R beam ile robot ışık aynı mı?",
+        a: "17R ve 19R, pazarda beam güç sınıfı adlarıdır. Beam King 380 (380W, IP20) ve Beam King IP (420W, IP66) bu aramaların sahne karşılığıdır; Philips 17R ampul olarak satılmaz. Karşılaştırma: /beam-sinifi.",
+      },
+      {
         q: "Kurulum dahil mi?",
         a: "İsteğe bağlıdır. Satış, montaj, DMX programlama ve operatörlü paketler sunuyoruz.",
       },
@@ -96,6 +100,8 @@ export const keywordHubs: KeywordHub[] = [
     ],
     relatedPaths: [
       { label: "Robot ışık fiyat / teklif", href: "/robot-isik-fiyat" },
+      { label: "17R / 19R beam sınıfı", href: "/beam-sinifi" },
+      { label: "Dış mekan robot ışık", href: "/dis-mekan-robot-isik" },
       { label: "Tüm ürünler", href: "/urunler" },
       { label: "Beam kategorisi", href: "/urunler/kategori/moving-head-beam" },
       { label: "Wash kategorisi", href: "/urunler/kategori/moving-head-wash" },
@@ -399,6 +405,291 @@ export const keywordHubs: KeywordHub[] = [
     relatedPaths: [
       { label: "Gece kulübü kullanım alanı", href: "/kullanim-alanlari/gece-kulubu" },
       { label: "Robot ışık", href: "/robot-isik" },
+      { label: "Teklif al", href: "/iletisim" },
+    ],
+  },
+  {
+    path: "/beam-sinifi",
+    slug: "beam-sinifi",
+    title: "17R / 19R Beam",
+    seoTitle: "17R ve 19R Beam Nedir? 380W Robot Işık Sınıfı",
+    seoDescription:
+      "17R ve 19R beam moving head ne demek? 350–440W sınıfı ile Beam King 380 ve IP66 Beam King IP karşılaştırması. Fiyat teklifi SESAJANS.",
+    eyebrow: "Beam sınıfı",
+    h1: "17R ve 19R Beam: 380W Robot Işık Sınıfı",
+    intro:
+      "Türkiye’de 17R ve 19R, deşarj lambalı beam moving head güç sınıfının pazar adıdır. 17R yaklaşık 350W, 19R yaklaşık 380–440W bandına denk gelir. SESAJANS bu aramaya Beam King 380 (380W, 2°, IP20) ve Beam King IP (420W, 1,7°, IP66) ile karşılık verir. Bu modeller Philips 17R ampul olarak satılmaz; watt, beam açısı ve koruma sınıfı satın alma kararını belirler.",
+    heroImage: "/products/beam-king-380/image-04.jpg",
+    heroImageAlt: "380W beam sınıfı — Beam King 380",
+    sections: [
+      {
+        title: "17R / 19R araması ne istiyor?",
+        body: "Alıcı genelde uzun mesafe ışık kolonu, prizma ve gobo isteyen konser veya kulüp beam’i arar. Karar watt etiketinden çok beam açısı, motor hızı ve mekânın açık ya da kapalı olmasına bağlıdır. Kapalı sahne için 380W Beam King 380; yağmur ve toz için 420W IP66 Beam King IP seçilir.",
+        image: "/products/beam-king-ip/image-01.webp",
+        imageAlt: "IP66 420W dış mekan beam — Beam King IP",
+      },
+      {
+        title: "Hangi model hangi işe?",
+        body: "Kulüp ve salon: Beam King 380, 13,2 kg, 17 DMX kanal. Festival ve arena: Beam King IP, 26 kg, CMY ve pan infinity. Kompakt DJ booth için bu sınıf ağır kalır; LED Beam Wash 150 daha doğrudur. Wash ile alan boyamak ayrı bir katmandır.",
+        image: "/products/beam-king-380/image-05.jpg",
+        imageAlt: "Beam King 380 optik ve prizma seti",
+      },
+      {
+        title: "Fiyat neden listelenmiyor?",
+        body: "17R/19R fiyatı döviz, stok ve adetle değişir. Aynı watt iki farklı IP sınıfında aynı fiyata gelmez. Proje adedini ve mekânı yazın; güncel satın alma teklifi hazırlanır. Kıyas: Beam King 380 ve Beam King IP karşılaştırması.",
+        image: "/products/led-beam-wash-150/image-01.jpg",
+        imageAlt: "Kompakt alternatif — LED Beam Wash 150",
+      },
+    ],
+    faqs: [
+      {
+        q: "17R beam kaç watt?",
+        a: "Pazar dilinde 17R yaklaşık 350W, 19R yaklaşık 380–440W beam sınıfıdır. Kesin lamba kodu ürün etiketinde ayrıca doğrulanır.",
+      },
+      {
+        q: "Beam King 380 bir 19R mı?",
+        a: "380W ve 2° beam ile 19R aramasının kapalı mekân karşılığıdır. Philips 17R/19R deşarj ampulü olduğu anlamına gelmez.",
+      },
+      {
+        q: "Dış mekânda 17R kullanılır mı?",
+        a: "IP20 gövde yağmurda kullanılmaz. Açık hava için IP66 Beam King IP seçilir.",
+      },
+      {
+        q: "17R / 19R fiyatı nereden alınır?",
+        a: "Liste fiyatı yayınlanmaz. Adet ve mekân bilgisiyle iletişim formundan teklif alınır.",
+      },
+    ],
+    keywords: [
+      "17r beam",
+      "19r beam",
+      "17r moving head",
+      "19r moving head fiyat",
+      "380w beam",
+      "beam robot ışık",
+    ],
+    productSlugs: ["beam-king-380", "beam-king-ip", "led-beam-wash-150"],
+    categorySlugs: ["moving-head-beam"],
+    relatedBlogSlugs: [
+      "17r-19r-beam-rehberi",
+      "beam-robot-isik-sesajans-rehber",
+      "moving-head-beam-rehberi",
+      "beam-vs-wash-satinalma",
+    ],
+    relatedPaths: [
+      { label: "Beam King 380", href: "/urunler/beam-king-380" },
+      { label: "Beam King IP", href: "/urunler/beam-king-ip" },
+      { label: "380 vs IP66 karşılaştırma", href: "/karsilastirma/beam-king-380-vs-ip" },
+      { label: "Robot ışık fiyat", href: "/robot-isik-fiyat" },
+    ],
+  },
+  {
+    path: "/dis-mekan-robot-isik",
+    slug: "dis-mekan-robot-isik",
+    title: "Dış Mekan Robot Işık",
+    seoTitle: "Dış Mekan Robot Işık | IP65 ve IP66 Moving Head",
+    seoDescription:
+      "Yağmurda çalışan dış mekan robot ışık: IP66 beam, IP65 blinder, strobe ve moving bar. Açık hava konser teklifi SESAJANS.",
+    eyebrow: "IP65 / IP66",
+    h1: "Dış Mekan Robot Işık ve IP66 Moving Head",
+    intro:
+      "Dış mekan robot ışık, toz ve suya karşı IP65 veya IP66 gövdeli moving head, blinder, strobe ve moving bar demektir. IP20 kulüp robotu yağmurda kullanılmaz. SESAJANS açık hava konser ve festival için Beam King IP (IP66), Blinder 400/800 IP, Strike Pro IP ve Tornado IP sunar. Koruma sınıfı yükseldikçe fiyat artar; güncel teklif proje adedine göredir.",
+    heroImage: "/products/beam-king-ip/image-01.webp",
+    heroImageAlt: "IP66 dış mekan beam — Beam King IP",
+    sections: [
+      {
+        title: "IP65 ile IP66 farkı",
+        body: "IP65 toz geçirmez ve su jeti korumasıdır. IP66 daha güçlü su jetine dayanır. Sahil, festival çayırı ve çatısız truss için IP65 alt sınır, ana beam için IP66 tercih edilir. Tente altı kısa işlerde bile gece yoğuşması IP20 cihazı riske atar.",
+        image: "/products/blinder-800-ip/image-01.jpg",
+        imageAlt: "IP65 festival blinder — Blinder 800 IP",
+      },
+      {
+        title: "Açık hava paket iskeleti",
+        body: "Ana truss: Beam King IP. Ön hat: Blinder 800 IP. Ritim: Strike Pro IP. Hareketli çizgi: Tornado IP. Wash katmanı gerekiyorsa kapalı kontrol odası veya tente planı ayrıca konuşulur. Güç hattı ve kaçak akım rölesi saha keşfinde netleşir.",
+        image: "/products/strike-pro-ip/image-01.jpg",
+        imageAlt: "IP65 strobe — Strike Pro IP",
+      },
+      {
+        title: "Satın alma kontrol listesi",
+        body: "Gövde IP etiketi, konektör kapakları, çalışma sıcaklığı, ağırlık ve truss yükü, yedek ünite. Katalogdaki IP20 Beam King 380 bu sayfanın ürünü değildir. Teklif için şehir, tarih ve tahmini adet yeterlidir.",
+        image: "/products/tornado-ip/image-01.jpg",
+        imageAlt: "IP65 moving bar — Tornado IP",
+      },
+    ],
+    faqs: [
+      {
+        q: "Dış mekan moving head yağmurda çalışır mı?",
+        a: "IP65 veya IP66 etiketli gövde profesyonel yağmur ve toz koşulları için tasarlanır. IP20 robot ışık dış mekânda kullanılmaz.",
+      },
+      {
+        q: "IP66 beam hangisi?",
+        a: "Beam King IP, IP66 magnezyum-alüminyum gövde, 420W ve 1,7° beam açısına sahiptir.",
+      },
+      {
+        q: "Dış mekan robot ışık fiyatı neden daha yüksek?",
+        a: "Conta, kaplama, soğutma ve daha ağır gövde maliyeti artırır. Adede göre teklif verilir.",
+      },
+      {
+        q: "Kiralama var mı?",
+        a: "Etkinlik tarihi ve stok uygunsa kiralama da teklif edilir. Karşılaştırma: aydınlatma kiralama sayfası.",
+      },
+    ],
+    keywords: [
+      "dış mekan robot ışık",
+      "ip65 moving head",
+      "ip66 beam",
+      "açık hava sahne ışığı",
+      "yağmurda moving head",
+      "dış mekan moving head fiyat",
+    ],
+    productSlugs: ["beam-king-ip", "blinder-800-ip", "blinder-400-ip", "strike-pro-ip", "tornado-ip"],
+    categorySlugs: ["moving-head-beam", "blinder-strobe"],
+    relatedBlogSlugs: [
+      "ip66-beam-rehberi",
+      "ip66-dis-mekan-beam-secimi",
+      "ip65-ip66-dis-mekan-fiyat",
+    ],
+    relatedPaths: [
+      { label: "17R / 19R beam sınıfı", href: "/beam-sinifi" },
+      { label: "IP koruma sözlüğü", href: "/sozluk/ip-koruma-sinifi-nedir" },
+      { label: "Konser kullanım alanı", href: "/kullanim-alanlari/konser-festival" },
+      { label: "Teklif al", href: "/iletisim" },
+    ],
+  },
+  {
+    path: "/strobe",
+    slug: "strobe",
+    title: "Strobe Işık",
+    seoTitle: "Strobe Işık | Sahne Strobe Fiyat Teklifi",
+    seoDescription:
+      "Sahne strobe ışık nedir, blinder/molfez’den farkı nedir? IP65 Strike Pro IP. Strobe satın alma teklifi SESAJANS.",
+    eyebrow: "Strobe",
+    h1: "Strobe Işık: Sahne Ritmi ve Satın Alma",
+    intro:
+      "Strobe ışık, müziğin vuruşuna kilitlenen çok hızlı beyaz veya renkli flaş üretir. Molfez (blinder) seyirciyi daha uzun süre ve daha geniş açıyla aydınlatır; strobe ritmi keser. SESAJANS’ta bu iş için IP65 Strike Pro IP vardır: strobe ve wash aynı gövdededir, TV çekiminde flicker-free PWM destekler. Strobe fiyatı adet ve IP sınıfına göre teklif edilir.",
+    heroImage: "/products/strike-pro-ip/image-01.jpg",
+    heroImageAlt: "Sahne strobe — Strike Pro IP",
+    sections: [
+      {
+        title: "Strobe mu, molfez mi?",
+        body: "Kısa flaş ve beat için strobe. Seyirci duvarı ve şarkı finali için blinder/molfez. Çoğu konser ikisini birden kullanır: ön hatta Blinder 800 IP, ritimde Strike Pro IP. İkisini tek ürün sanmak yanlış fixture seçtirir.",
+        image: "/products/blinder-800-ip/image-01.jpg",
+        imageAlt: "Molfez katmanı — Blinder 800 IP",
+      },
+      {
+        title: "TV ve festival notu",
+        body: "Yayın kamerası düşük PWM’de bantlanma görür. Strike Pro IP 25 kHz’e kadar PWM ile flicker-free çekime uyumludur. Açık havada IP65 gövde şarttır. Kapalı kulüpte de aynı ünite kullanılır.",
+        image: "/products/strike-pro-ip/image-02.jpg",
+        imageAlt: "Strike Pro IP strobe wash gövdesi",
+      },
+      {
+        title: "Kaç adet?",
+        body: "Küçük sahne 2 ünite, orta konser 4–8, festival ön hat daha fazla blinder ile tamamlanır. Net adet truss genişliği ve seyirci mesafesine göre çıkar. Teklif için sahne enini yazmanız yeter.",
+        image: "/products/blinder-400-ip/image-03.jpg",
+        imageAlt: "Kompakt blinder — Blinder 400 IP",
+      },
+    ],
+    faqs: [
+      {
+        q: "Strobe ışık ile molfez aynı mı?",
+        a: "Hayır. Strobe hızlı flaştır. Molfez (blinder) daha sürekli ve geniş açılı seyirci ışığıdır.",
+      },
+      {
+        q: "Hangi ürün strobe?",
+        a: "Strike Pro IP, strobe + wash 2’si 1 arada IP65 ünitedir.",
+      },
+      {
+        q: "Strobe fiyatı sitede neden yok?",
+        a: "Adet ve stok değişir. Güncel teklif iletişim formundan alınır.",
+      },
+      {
+        q: "Dış mekânda strobe kullanılır mı?",
+        a: "Strike Pro IP IP65 olduğu için festival ve açık hava sahnede kullanılır.",
+      },
+    ],
+    keywords: [
+      "strobe ışık",
+      "sahne strobe",
+      "led strobe",
+      "strobe fiyat",
+      "strobe satın al",
+      "konser strobe",
+    ],
+    productSlugs: ["strike-pro-ip", "blinder-800-ip", "blinder-400-ip"],
+    categorySlugs: ["blinder-strobe"],
+    relatedBlogSlugs: ["strobe-sahne-sesajans-rehber", "blinder-vs-strobe-farki", "blinder-molfez-rehberi"],
+    relatedPaths: [
+      { label: "Molfez / blinder", href: "/molfez" },
+      { label: "Blinder ve strobe farkı", href: "/blog/blinder-vs-strobe-farki" },
+      { label: "Strike Pro IP", href: "/urunler/strike-pro-ip" },
+      { label: "Teklif al", href: "/iletisim" },
+    ],
+  },
+  {
+    path: "/led-bar",
+    slug: "led-bar",
+    title: "LED Bar",
+    seoTitle: "LED Bar Fiyat ve Sahne LED Bar | SESAJANS",
+    seoDescription:
+      "Sahne ve fuar LED bar: modüler Diamond Line 1240 Eco ve IP65 Tornado IP moving bar. LED bar fiyat teklifi.",
+    eyebrow: "LED bar",
+    h1: "LED Bar: Sahne, Fuar ve Fiyat Teklifi",
+    intro:
+      "LED bar, sahne kenarı, fuar standı ve DJ booth boyunca çizgi ışık veren linear fixtures’tır. Sabit modüler hat için Diamond Line 1240 Eco, hareketli ve dış mekân başlar için IP65 Tornado IP kullanılır. LED bar fiyatı uzunluk, baş sayısı ve IP sınıfına göre değişir; liste fiyatı yerine proje teklifi verilir.",
+    heroImage: "/products/diamond-line-1240-eco/image-01.jpg",
+    heroImageAlt: "Modüler sahne LED bar — Diamond Line 1240 Eco",
+    sections: [
+      {
+        title: "Modüler bar mı, moving bar mı?",
+        body: "Fuar ve dekor çizgisinde birleşen Diamond Line yeterlidir. Konserde her başın ayrı pan/tilt yapması gerekiyorsa Tornado IP seçilir. İkisi aynı rafta durmaz: biri çizgi, diğeri hareketli efekt barıdır.",
+        image: "/products/tornado-ip/image-01.jpg",
+        imageAlt: "5 başlı IP65 moving bar — Tornado IP",
+      },
+      {
+        title: "Nerede işe yarar?",
+        body: "Düğün perdesi, fuar stand sırtı, konser zemin efekti ve booth önü. Pixel kontrol isteyen kurulumda Diamond Line modülleri ayrı DMX adresi veya ağ ile sürülür. Dış mekânda Diamond Line önerilmez.",
+        image: "/products/diamond-line-1240-eco/image-03.jpg",
+        imageAlt: "Diamond Line LED bar sahne çizgisi",
+      },
+      {
+        title: "Teklifte sorulanlar",
+        body: "Toplam metre veya baş adedi, iç/dış mekân, truss mu zemin mi, renk RGBW mi. Bu dört bilgi LED bar fiyatını netleştirir. Karşılaştırma sayfasında Diamond Line ve Tornado IP yan yanadır.",
+        image: "/products/diamond-line-1240-eco/image-04.jpg",
+        imageAlt: "LED bar montaj detayı",
+      },
+    ],
+    faqs: [
+      {
+        q: "LED bar fiyatı neye göre çıkar?",
+        a: "Modül uzunluğu veya baş adedi, IP sınıfı ve kontrol şekli fiyatı belirler. Güncel teklif için ölçü paylaşılır.",
+      },
+      {
+        q: "Dış mekân LED bar hangisi?",
+        a: "Tornado IP, IP65 5 başlı moving LED bar’dır. Diamond Line kapalı mekân içindir.",
+      },
+      {
+        q: "Fuar standına hangisi uyar?",
+        a: "Diamond Line 1240 Eco modüler yapısı stand genişliğine göre zincirlenir.",
+      },
+      {
+        q: "Moving head yerine LED bar yeter mi?",
+        a: "Çizgi ve dekor için evet. Sahneyi dolaşan ışık kolonu için moving head beam ayrıca gerekir.",
+      },
+    ],
+    keywords: [
+      "led bar",
+      "led bar fiyat",
+      "sahne led bar",
+      "fuar led bar",
+      "moving led bar",
+      "led bar satın al",
+    ],
+    productSlugs: ["diamond-line-1240-eco", "tornado-ip"],
+    categorySlugs: ["led-bar"],
+    relatedBlogSlugs: ["led-bar-sahne-rehberi"],
+    relatedPaths: [
+      { label: "LED bar kategorisi", href: "/urunler/kategori/led-bar" },
+      { label: "Diamond Line ve Tornado", href: "/karsilastirma/diamond-line-1240-eco-vs-tornado-ip" },
+      { label: "Fuar aydınlatma", href: "/kullanim-alanlari/fuar-lansman" },
       { label: "Teklif al", href: "/iletisim" },
     ],
   },

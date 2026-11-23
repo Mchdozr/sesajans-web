@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetailContent } from "@/components/ProductDetailContent";
 import { JsonLd } from "@/components/JsonLd";
+import { categories } from "@/lib/categories";
 import { products, getProduct } from "@/lib/products";
 import { buildMetadata, faqJsonLd, productJsonLd, productVideoJsonLd } from "@/lib/seo";
 
@@ -17,9 +18,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
+  const description =
+    product.excerpt.length > 150
+      ? product.excerpt
+      : `${product.excerpt} Satın alma fiyatı için teklif alın.`;
   return buildMetadata({
-    title: `${product.name} — Teknik Özellikler`,
-    description: product.excerpt,
+    title: `${product.name} Fiyat ve Özellikler`,
+    description,
     path: `/urunler/${product.slug}`,
     image: product.image,
     keywords: product.keywords,
@@ -44,8 +49,9 @@ export default async function ProductPage({
             description: product.excerpt,
             image: product.image,
             slug: product.slug,
-            category: product.category,
+            category: categories[product.category].label,
             keywords: product.keywords,
+            specs: product.specs,
           }),
           ...(product.videos?.length
             ? productVideoJsonLd({

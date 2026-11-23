@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Lightbulb, Wrench, Award, Users } from "lucide-react";
+import { BuyerIntent } from "@/components/BuyerIntent";
 import { Hero } from "@/components/Hero";
 import { Container, SectionHeading } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,6 +25,7 @@ export function HomeContent() {
   return (
     <>
       <Hero />
+      <BuyerIntent />
 
       <section className="border-y border-theme bg-surface-deep/60 py-12">
         <Container>

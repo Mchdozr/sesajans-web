@@ -9,6 +9,7 @@ export const metadata: Metadata = buildMetadata({
   title: hub.seoTitle,
   description: hub.seoDescription,
   path: hub.path,
+  image: hub.heroImage,
   keywords: hub.keywords,
 });
 

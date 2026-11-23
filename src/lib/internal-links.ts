@@ -18,6 +18,7 @@ const blogTitles: Record<string, string> = {
   "dj-aydinlatma-sesajans-rehber": "DJ Aydınlatma Rehberi",
   "led-blinder-sesajans-rehber": "LED Blinder Rehberi",
   "strobe-sahne-sesajans-rehber": "Strobe Sahne Rehberi",
+  "17r-19r-beam-rehberi": "17R ve 19R Beam Rehberi",
   "beam-robot-isik-sesajans-rehber": "Beam Robot Işık Rehberi",
   "hareketli-kafa-sesajans-rehber": "Hareketli Kafa Rehberi",
   "robot-boyama-isik-sesajans-rehber": "Robot Boyama Işık Rehberi",
@@ -209,7 +210,19 @@ const blogRelations: Record<string, Refs> = {
     blogs: ["robot-isik-nasil-secilir", "beam-vs-wash-satinalma"],
     paths: [
       { label: "Robot ışık", href: "/robot-isik" },
+      { label: "17R / 19R beam", href: "/beam-sinifi" },
       { label: "Fiyat / teklif", href: "/robot-isik-fiyat" },
+    ],
+  },
+  "17r-19r-beam-rehberi": {
+    products: ["beam-king-380", "beam-king-ip", "led-beam-wash-150"],
+    comparisons: ["beam-king-380-vs-ip"],
+    glossary: ["17r-19r-beam-nedir", "beam-nedir"],
+    blogs: ["beam-robot-isik-sesajans-rehber", "moving-head-beam-rehberi"],
+    paths: [
+      { label: "Beam sınıfı", href: "/beam-sinifi" },
+      { label: "Dış mekan robot ışık", href: "/dis-mekan-robot-isik" },
+      { label: "Robot ışık fiyat", href: "/robot-isik-fiyat" },
     ],
   },
   "moving-head-bakim-rehberi": {
@@ -563,6 +576,10 @@ export const seoHubLinks: RelatedLinkGroup[] = [
       { label: "Sahne Işığı", href: "/sahne-isigi" },
       { label: "Molfez / Blinder", href: "/molfez" },
       { label: "DJ Aydınlatma", href: "/dj-aydinlatma" },
+      { label: "17R / 19R Beam", href: "/beam-sinifi" },
+      { label: "Dış Mekan Robot Işık", href: "/dis-mekan-robot-isik" },
+      { label: "Strobe", href: "/strobe" },
+      { label: "LED Bar", href: "/led-bar" },
     ],
   },
   {

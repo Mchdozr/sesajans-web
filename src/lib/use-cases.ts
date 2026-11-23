@@ -64,12 +64,12 @@ export const useCases: UseCase[] = [
   {
     slug: "dugun-etkinlik",
     title: "Düğün ve Özel Etkinlik Aydınlatması",
-    seoTitle: "Düğün ve Özel Etkinlik Aydınlatması",
+    seoTitle: "Düğün Sahne Işığı | Salon Robot Işık Teklifi",
     seoDescription:
-      "Düğün, nişan ve kurumsal davet aydınlatması. Wash, LED bar ve dekoratif efekt çözümleri.",
+      "Düğün salonu sahne ışığı: wash, LED bar ve kompakt robot ışık. Kiralama veya satın alma teklifi SESAJANS.",
     eyebrow: "Düğün & Etkinlik",
     intro:
-      "Özel günlerde sıcak renk tonları, yumuşak wash geçişleri ve dekoratif linear aydınlatma misafir deneyimini yükseltir.",
+      "Düğün sahne ışığı; salon, ilk dans ve sahne arkası için yumuşak wash, LED bar çizgisi ve kompakt robot ışıktan oluşur. SESAJANS liste fiyatı yayınlamaz, salon ölçüsüne göre satın alma veya kiralama teklifi verir.",
     body: "**Wash 3715** ile salon genel aydınlatması; **Diamond Line 1240 Eco** ile sahne arkası ve dekor çizgileri; **LED Beam Wash 150** ile dans pisti vurgusu sağlanır. Dimmer kontrollü geçişler, kablosuz DMX ve hızlı kurulum-söküm paketleri düğün organizatörleri için idealdir.",
     highlights: ["Sıcak beyaz ve pastel renk paleti", "Hızlı kurulum paketleri", "Salon ve açık alan seçenekleri", "Operatör desteği"],
     recommendedProductSlugs: ["wash-3715", "diamond-line-1240-eco", "led-beam-wash-150"],
@@ -77,8 +77,19 @@ export const useCases: UseCase[] = [
     relatedBlogSlugs: ["sahne-aydinlatma-rehberi"],
     faqs: [
       { q: "Düğün salonu için kiralama mümkün mü?", a: "Evet, etkinlik tarihine göre kiralama ve operatörlü paket sunuyoruz." },
+      {
+        q: "Düğün için hangi robot ışık alınır?",
+        a: "Çoğu salonda LED Beam Wash 150 dans pisti, Wash 3715 genel yıkama ve Diamond Line LED bar dekor için yeterlidir. Dar 380W beam küçük salonda fazla kaçabilir.",
+      },
     ],
-    keywords: ["düğün aydınlatma", "etkinlik wash", "salon sahne ışığı"],
+    keywords: [
+      "düğün aydınlatma",
+      "düğün sahne ışığı",
+      "düğün robot ışık",
+      "düğün ışık kiralama",
+      "etkinlik wash",
+      "salon sahne ışığı",
+    ],
   },
   {
     slug: "tv-studyo",

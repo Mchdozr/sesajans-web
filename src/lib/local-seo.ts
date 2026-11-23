@@ -53,9 +53,15 @@ export const istanbulLanding: CityLanding = {
       q: "Ofis adresiniz nerede?",
       a: "Halide Edip Adıvar Mah. Gül 2 Sk. No:10, 34382 Şişli/İstanbul.",
     },
+    {
+      q: "İstanbul robot ışık fiyatı nasıl alınır?",
+      a: "Liste fiyatı yayınlanmaz. Mekân, tarih ve adet ile ücretsiz keşif sonrası güncel satın alma teklifi hazırlanır.",
+    },
   ],
   keywords: [
     "istanbul sahne aydınlatma",
+    "istanbul robot ışık fiyat",
+    "istanbul moving head fiyat",
     "şişli aydınlatma",
     "istanbul moving head",
     "konser ışığı istanbul",
@@ -103,9 +109,15 @@ export const ankaraLanding: CityLanding = {
       q: "Kongre salonu için hangi ürünler uygun?",
       a: "Wash 3715 ve LED Beam Wash 150 kombinasyonu çoğu kongre ve balo salonu için yeterlidir.",
     },
+    {
+      q: "Ankara robot ışık fiyatı nasıl öğrenilir?",
+      a: "Ankara teslimatlı satın alma fiyatı adet ve IP sınıfına göre teklif edilir. Stoktan çıkış çoğu üründe 1–3 iş günüdür.",
+    },
   ],
   keywords: [
     "ankara sahne aydınlatma",
+    "ankara robot ışık fiyat",
+    "ankara moving head fiyat",
     "ankara moving head",
     "ankara konser ışığı",
     "ankara etkinlik aydınlatma",
@@ -152,9 +164,14 @@ export const izmirLanding: CityLanding = {
       q: "Kiralama mümkün mü?",
       a: "Evet, etkinlik tarihine göre kiralama ve operatörlü paketler sunulur.",
     },
+    {
+      q: "İzmir festival ışığı fiyatı nasıl çıkar?",
+      a: "Açık hava için IP66 beam ve IP65 blinder adedi yazılır; güncel satın alma veya kiralama teklifi buna göre hazırlanır.",
+    },
   ],
   keywords: [
     "izmir sahne aydınlatma",
+    "izmir robot ışık fiyat",
     "izmir festival ışığı",
     "izmir moving head",
     "ege aydınlatma",
@@ -201,9 +218,14 @@ export const antalyaLanding: CityLanding = {
       q: "Otel etkinliği için keşif yapılıyor mu?",
       a: "Evet, otel ve açık alan projelerinde sahada veya online keşif ile fixture planı hazırlanır.",
     },
+    {
+      q: "Antalya sahne ışığı fiyatı neden teklifle verilir?",
+      a: "Sahil festivalinde IP66 adedi fiyatı belirler. Liste fiyatı yerine tarih ve adet ile teklif çıkarılır.",
+    },
   ],
   keywords: [
     "antalya sahne aydınlatma",
+    "antalya robot ışık fiyat",
     "antalya festival ışığı",
     "antalya moving head",
     "akdeniz aydınlatma",
@@ -250,9 +272,14 @@ export const bursaLanding: CityLanding = {
       q: "Kiralama seçeneği var mı?",
       a: "Evet, düğün ve kurumsal etkinlikler için kısa süreli kiralama paketleri sunulur.",
     },
+    {
+      q: "Bursa tiyatro ışığı satın alınır mı?",
+      a: "Wash 3715 gibi sürekli kullanılan salon fikstürlerinde satın alma, tek gecelik düğünde kiralama daha uygun olur. İkisi de teklif edilir.",
+    },
   ],
   keywords: [
     "bursa sahne aydınlatma",
+    "bursa robot ışık fiyat",
     "bursa tiyatro ışığı",
     "bursa moving head",
     "bursa etkinlik aydınlatma",
@@ -299,9 +326,14 @@ export const adanaLanding: CityLanding = {
       q: "Sahada kurulum yapıyor musunuz?",
       a: "Evet. Proje kapsamına göre montaj, adresleme ve devreye alma ekibimiz Adana'da görevlendirilir.",
     },
+    {
+      q: "Adana açık hava konser ışığı fiyatı nasıl alınır?",
+      a: "Beam King IP ve blinder adedi ile teklif çıkar. Yaz sıcağında soğutma payı keşifte ayrıca yazılır.",
+    },
   ],
   keywords: [
     "adana sahne aydınlatma",
+    "adana robot ışık fiyat",
     "adana konser ışığı",
     "adana moving head",
     "çukurova etkinlik aydınlatma",
@@ -348,9 +380,14 @@ export const gaziantepLanding: CityLanding = {
       q: "Fuar standı aydınlatması yapıyor musunuz?",
       a: "Evet. Stand ölçüsüne göre blinder, LED bar ve vurgu aydınlatma planı hazırlanır; kurulum dahil teslim edilir.",
     },
+    {
+      q: "Gaziantep düğün ışığı fiyatı nasıl belirlenir?",
+      a: "LED Beam Wash 150 ve LED bar adedi salon ölçüsüne göre teklif edilir. Sezon öncesi rezervasyon teslim süresini kısaltır.",
+    },
   ],
   keywords: [
     "gaziantep sahne aydınlatma",
+    "gaziantep düğün ışığı fiyat",
     "gaziantep düğün ışığı",
     "gaziantep moving head",
     "gaziantep fuar aydınlatma",
@@ -397,9 +434,15 @@ export const kocaeliLanding: CityLanding = {
       q: "Teslimat süresi ne kadar?",
       a: "Stoktan ürünler için 1 iş günü içinde teslimat planlanabilir; kurulumlu projelerde tarih rezervasyonu önerilir.",
     },
+    {
+      q: "Kocaeli / İzmit robot ışık fiyatı nereden alınır?",
+      a: "Gebze ve İzmit projelerinde aynı gün keşif çoğu işte mümkündür. Fiyat adet ve kurulum kapsamına göre teklif edilir.",
+    },
   ],
   keywords: [
     "kocaeli sahne aydınlatma",
+    "kocaeli robot ışık fiyat",
+    "izmit sahne ışığı fiyat",
     "izmit etkinlik ışığı",
     "gebze aydınlatma",
     "kocaeli moving head",

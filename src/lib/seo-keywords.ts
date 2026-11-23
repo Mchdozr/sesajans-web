@@ -18,6 +18,10 @@ export const keywordHubPaths = [
   "/sahne-isigi",
   "/molfez",
   "/dj-aydinlatma",
+  "/beam-sinifi",
+  "/dis-mekan-robot-isik",
+  "/strobe",
+  "/led-bar",
 ] as const;
 
 export type KeywordHubPath = (typeof keywordHubPaths)[number];
@@ -44,8 +48,9 @@ export const keywordClusters: KeywordCluster[] = [
     primary: ["moving head beam", "beam robot ışık", "ip66 beam"],
     secondary: ["380w beam", "dmx beam", "konser beam"],
     commercial: ["beam moving head fiyat", "beam moving head satın al"],
-    vernacular: ["beam robot ışık"],
+    vernacular: ["beam robot ışık", "17r beam", "19r beam"],
     targetPaths: [
+      "/beam-sinifi",
       "/urunler/kategori/moving-head-beam",
       "/urunler/beam-king-380",
       "/urunler/beam-king-ip",
@@ -69,7 +74,7 @@ export const keywordClusters: KeywordCluster[] = [
     secondary: ["ip65 blinder", "festival strobe", "led molfez"],
     commercial: ["blinder fiyat", "molfez fiyat", "strobe teklif"],
     vernacular: ["molfez", "led molfez"],
-    targetPaths: ["/molfez", "/urunler/kategori/blinder-strobe"],
+    targetPaths: ["/molfez", "/strobe", "/urunler/kategori/blinder-strobe"],
   },
   {
     id: "led-bar",
@@ -77,7 +82,7 @@ export const keywordClusters: KeywordCluster[] = [
     secondary: ["moving led bar", "led efekt bar", "fuar aydınlatma"],
     commercial: ["led bar fiyat", "led bar teklif"],
     vernacular: ["led bar sahne"],
-    targetPaths: ["/urunler/kategori/led-bar", "/urunler/diamond-line-1240-eco"],
+    targetPaths: ["/led-bar", "/urunler/kategori/led-bar", "/urunler/diamond-line-1240-eco"],
   },
   {
     id: "dj-kulup",
@@ -96,6 +101,14 @@ export const keywordClusters: KeywordCluster[] = [
     targetPaths: ["/kullanim-alanlari/aydinlatma-kiralama"],
   },
   {
+    id: "dis-mekan",
+    primary: ["dış mekan robot ışık", "ip65 moving head", "ip66 beam"],
+    secondary: ["açık hava sahne ışığı", "yağmurda moving head"],
+    commercial: ["dış mekan moving head fiyat", "ip66 beam fiyat"],
+    vernacular: ["dış mekan robot ışık"],
+    targetPaths: ["/dis-mekan-robot-isik", "/urunler/beam-king-ip"],
+  },
+  {
     id: "istanbul",
     primary: ["istanbul sahne aydınlatma", "istanbul robot ışık", "istanbul moving head"],
     secondary: ["şişli sahne aydınlatma", "şişli aydınlatma"],
@@ -111,6 +124,8 @@ export const productKeywordMap: Record<string, string[]> = {
     "beam king 380 fiyat",
     "beam king 380 teklif",
     "380w beam",
+    "17r beam",
+    "19r beam",
     "robot ışık beam",
   ],
   "beam-king-ip": [

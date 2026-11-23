@@ -19,6 +19,8 @@ export type Product = {
   specs: ProductSpec[];
   useCases: string[];
   faqs: { q: string; a: string }[];
+  /** Tek paragraf: kim alır, kritik spec, fiyatın teklif olduğu. Uydurma fiyat yok. */
+  buyerAnswer: string;
   keywords: string[];
   ipRating?: string;
 };
@@ -110,9 +112,14 @@ const catalog: Product[] = [
         a: "Güncel fiyat stok ve adede göre değişir. İletişim formundan proje detayınızı paylaşın; ücretsiz teklif hazırlarız.",
       },
     ],
+    buyerAnswer:
+      "Beam King 380, kapalı konser ve kulüp için 380W kaynaklı, 2° beam açılı moving head’dir. Türkiye’de 17R ve 19R sınıfı beam arayan ekiplerin baktığı güç bandındadır; bu bir arama sınıfı eşlemesidir, ürün Philips 17R ampul olarak satılmaz. IP20 olduğu için yağmura açık sahada kullanılmaz. Güncel satın alma fiyatı adet ve stoka göre teklif edilir.",
     keywords: [
       "beam moving head",
       "380w beam",
+      "17r beam",
+      "19r beam",
+      "380w moving head",
       "sahne aydınlatma",
       "dmx beam",
       "beam king 380 fiyat",
@@ -184,14 +191,18 @@ const catalog: Product[] = [
         a: "IP66 beam fiyatı konfigürasyon ve adede göre değişir. Ücretsiz teklif için iletişim formunu doldurun.",
       },
     ],
+    buyerAnswer:
+      "Beam King IP, açık hava konser ve festival için IP66 gövdeli, 420W ve 1,7° beam açılı moving head’dir. CMY renk karışımı ve sonsuz pan hareketi vardır. Dış mekân robot ışık, IP66 beam veya yağmurda çalışan hareketli kafa arayan prodüksiyonların üst segment modelidir. Fiyat konfigürasyon ve adede göre teklif edilir.",
     keywords: [
       "ip66 beam",
       "dış mekan moving head",
+      "ip66 robot ışık",
+      "dış mekan robot ışık",
+      "açık hava beam",
       "cmy beam",
       "açık hava aydınlatma",
       "beam king ip fiyat",
       "beam king ip teklif",
-      "dış mekan robot ışık",
     ],
     ipRating: "IP66",
   },
@@ -257,14 +268,18 @@ const catalog: Product[] = [
         a: "LED tipi (WW/CW/RGBW) ve adede göre güncel fiyat hazırlanır. İletişim formundan teklif isteyin.",
       },
     ],
+    buyerAnswer:
+      "Blinder 400 IP, 2×200W LED’li kompakt molfez (audience blinder) ünitesidir. IP65 gövde, sahne önü vurgu ve dış mekân efekt için uygundur. 800W çıkış gereken büyük festival hattında Blinder 800 IP tercih edilir. Molfez fiyatı LED rengi ve adede göre teklif edilir.",
     keywords: [
       "blinder 400",
       "ip65 blinder",
       "led blinder",
       "sahne blinder",
+      "audience blinder",
       "blinder 400 fiyat",
       "blinder 400 teklif",
       "molfez",
+      "molfez fiyat",
       "led molfez",
     ],
     ipRating: "IP65",
@@ -326,12 +341,16 @@ const catalog: Product[] = [
         a: "Büyük sahne molfez/blinder fiyatı adet ve LED opsiyonuna göre değişir. Ücretsiz teklif için bize yazın.",
       },
     ],
+    buyerAnswer:
+      "Blinder 800 IP, 4×200W yani 800W toplam LED çıkışlı IP65 molfez’dir. Festival ve büyük sahne ön hattında Blinder 400’den daha yüksek parlaklık verir. Strobe ritmi için Strike Pro IP ayrıca değerlendirilir. Blinder 800 fiyatı adet ve LED opsiyonuna göre teklif edilir.",
     keywords: [
       "blinder 800",
       "800w blinder",
       "ip65 led blinder",
+      "festival molfez",
       "blinder 800 fiyat",
       "blinder 800 teklif",
+      "molfez fiyat",
       "molfez",
     ],
     ipRating: "IP65",
@@ -392,10 +411,14 @@ const catalog: Product[] = [
         a: "Modül adedi ve uzunluğa göre teklif hazırlanır. Proje ölçünüzü paylaşın.",
       },
     ],
+    buyerAnswer:
+      "Diamond Line 1240 Eco, fuar, konser dekoru ve sahne çizgisi için birleştirilebilir linear LED bar’dır. RGBW kontrol ve Art-Net ile modüller zincirlenir. Kapalı mekân önceliklidir; yağmura açık hatta Tornado IP bakılır. LED bar fiyatı uzunluk ve adede göre teklif edilir.",
     keywords: [
       "led bar",
       "linear led",
       "modüler led bar",
+      "fuar led bar",
+      "sahne led bar",
       "fuar aydınlatma",
       "diamond line fiyat",
       "diamond line teklif",
@@ -465,11 +488,15 @@ const catalog: Product[] = [
         a: "Kulüp ve DJ paketleri için güncel fiyat teklifi iletişim formundan alınır.",
       },
     ],
+    buyerAnswer:
+      "LED Beam Wash 150, bar, DJ ve küçük sahne için 6 kg kompakt robot ışıktır. 7×40W RGBW LED, 7°–45° zoom ile dar beam ve geniş wash arasında geçer. Düğün salonu ve gece kulübü paketlerinin ana ünitesidir. IP20’dir. Fiyat paket adedine göre teklif edilir.",
     keywords: [
       "beam wash 150",
       "zoom moving head",
       "rgbw moving head",
       "kulüp aydınlatma",
+      "dj ışık seti",
+      "düğün robot ışık",
       "led beam wash 150 fiyat",
       "led beam wash 150 teklif",
       "robot boyama ışık",
@@ -538,13 +565,18 @@ const catalog: Product[] = [
         a: "Strobe/wash 2in1 ünite fiyatı adede göre değişir. Ücretsiz teklif için iletişime geçin.",
       },
     ],
+    buyerAnswer:
+      "Strike Pro IP, strobe ve wash’ı aynı gövdede birleştiren IP65 sahne efekt ünitesidir. Festival ritmi ve TV çekiminde titreşimsiz (flicker-free) ihtiyaç için seçilir. Seyirciyi kısa süreyle kör eden molfez etkisi için Blinder 400/800 ayrıca kullanılır. Strobe fiyatı adede göre teklif edilir.",
     keywords: [
       "strike pro",
       "ip65 strobe",
       "led strobe",
+      "strobe ışık",
+      "sahne strobe",
       "konser strobe",
       "strike pro fiyat",
       "strike pro teklif",
+      "strobe fiyat",
       "led strobe fiyat",
     ],
     ipRating: "IP65",
@@ -612,10 +644,13 @@ const catalog: Product[] = [
         a: "5 başlı moving LED bar fiyatı proje adedine göre netleşir. Teklif formundan yazın.",
       },
     ],
+    buyerAnswer:
+      "Tornado IP, 5 başlı, 3°–30° zoom’lu ve IP65 dış mekân moving LED bar’dır. Açık hava konserde hem çizgi hem hareketli efekt isteyen kurulumlarda Diamond Line’ın dış mekân alternatifidir. Ağırlık 30 kg olduğu için truss kapasitesi ayrıca hesaplanır. Fiyat adede göre teklif edilir.",
     keywords: [
       "tornado ip",
       "moving led bar",
       "ip65 led bar",
+      "dış mekan led bar",
       "5 head bar",
       "tornado ip fiyat",
       "tornado ip teklif",
@@ -679,11 +714,14 @@ const catalog: Product[] = [
         a: "Robot boyama ışık / wash moving head fiyatı adede göre değişir. Ücretsiz teklif için iletişime geçin.",
       },
     ],
+    buyerAnswer:
+      "Wash 3715, 37×15W yüksek CRI RGBW LED ve 10°–60° zoom ile sahne boyayan wash moving head’dir. Tiyatro, TV, kongre ve konser wash katmanı için kullanılır. Dar ışık kolonu için Beam King 380 seçilir. IP20’dir. Wash fiyatı adede göre teklif edilir.",
     keywords: [
       "wash 3715",
       "37x15w wash",
       "rgbw moving head",
       "wash zoom",
+      "robot boyama ışık fiyat",
       "wash 3715 fiyat",
       "wash 3715 teklif",
       "robot boyama ışık",

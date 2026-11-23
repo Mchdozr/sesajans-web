@@ -53,7 +53,7 @@ export const dictionary = {
     heroTitle1: "Profesyonel sahne aydınlatma",
     heroTitle2: "çözümleri",
     heroDesc:
-      "Moving head, blinder, strobe ve LED bar ürünleriyle konser, festival, fuar ve kurumsal etkinlikleriniz için profesyonel aydınlatma çözümleri sunuyoruz.",
+      "SESAJANS, İstanbul Şişli merkezli sahne ışığı firmasıdır. Robot ışık (moving head), beam, wash, molfez, strobe ve LED bar satar; konser, düğün, kulüp ve festival için kurulum ve proje bazlı fiyat teklifi verir.",
     browseProducts: "Ürünleri İncele",
     guaranteed: "Garantili ürünler",
     support: "Teknik destek",

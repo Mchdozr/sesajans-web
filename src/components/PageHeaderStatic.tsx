@@ -54,7 +54,7 @@ export function PageHeaderStatic({
           {title}
         </h1>
         {description && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="geo-answer mt-4 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
             {description}
           </p>
         )}

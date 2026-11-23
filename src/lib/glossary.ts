@@ -590,6 +590,64 @@ export const glossaryTerms: GlossaryTerm[] = [
     ],
     keywords: ["rigging nedir", "sahne askı", "zincir motor", "yük hesabı"],
   },
+  {
+    slug: "molfez-nedir",
+    title: "Molfez Nedir?",
+    seoTitle: "Molfez Nedir? Blinder ile Farkı",
+    seoDescription:
+      "Molfez nedir, blinder ile aynı mı? Seyirci ışığı, strobe farkı ve SESAJANS modelleri.",
+    definition:
+      "Molfez, Türkiye sahne dilinde audience blinder için kullanılan addır: seyirciye doğru bakan, geniş açılı, yüksek parlaklıklı LED veya lamba grubu.",
+    sections: [
+      {
+        title: "Blinder ile aynı mı?",
+        body: "Evet. Uluslararası ad blinder, yerel ad molfez veya möfezdir. Strobe’dan farkı süre ve açıdır: molfez daha uzun ve daha geniş aydınlatır, strobe ritmi kısa flaşla keser.",
+      },
+      {
+        title: "Ne zaman alınır?",
+        body: "Konser finali, festival ön hattı ve stadyum vurgu ışığında kullanılır. Kapalı küçük salonda 400W kompakt ünite, büyük açık sahada 800W hat daha doğrudur.",
+      },
+      {
+        title: "SESAJANS karşılığı",
+        body: "Blinder 400 IP (2×200W, IP65) ve Blinder 800 IP (4×200W, IP65) molfez aramasının ürün karşılığıdır. Fiyat adet ve LED rengine göre teklif edilir.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Molfez sayfası", href: "/molfez" },
+      { label: "Blinder 400 IP", href: "/urunler/blinder-400-ip" },
+      { label: "Strobe ışık", href: "/strobe" },
+    ],
+    keywords: ["molfez nedir", "molfez", "blinder nedir", "möfez", "led molfez"],
+  },
+  {
+    slug: "17r-19r-beam-nedir",
+    title: "17R ve 19R Beam Nedir?",
+    seoTitle: "17R ve 19R Beam Nedir? Watt Sınıfı",
+    seoDescription:
+      "17R ve 19R beam moving head ne demek? 350–440W sınıfı, Beam King 380 ve IP66 karşılığı.",
+    definition:
+      "17R ve 19R, deşarj lambalı beam moving head’lerde kullanılan güç sınıfı adlarıdır. 17R yaklaşık 350W, 19R yaklaşık 380–440W bandını anlatır.",
+    sections: [
+      {
+        title: "Satın alırken neye bakılır?",
+        body: "Watt etiketi tek başına yetmez. Beam açısı, prizma, gobo, motor hızı ve IP sınıfı sahne sonucunu belirler. IP20 gövde yağmurda kullanılmaz.",
+      },
+      {
+        title: "SESAJANS eşlemesi",
+        body: "Beam King 380, 380W ve 2° ile kapalı mekân 19R aramasına karşılık gelir. Beam King IP, 420W, 1,7° ve IP66 ile açık hava aramasına karşılık gelir. İkisi de Philips 17R ampul olarak satılmaz.",
+      },
+      {
+        title: "Fiyat",
+        body: "17R/19R fiyatı döviz ve adetle değişir. Liste fiyatı yayınlanmaz; teklif için adet ve mekân yazılır.",
+      },
+    ],
+    relatedLinks: [
+      { label: "17R / 19R beam sınıfı", href: "/beam-sinifi" },
+      { label: "Beam King 380", href: "/urunler/beam-king-380" },
+      { label: "Beam King IP", href: "/urunler/beam-king-ip" },
+    ],
+    keywords: ["17r nedir", "19r beam", "17r moving head", "19r fiyat", "380w beam"],
+  },
 ];
 
 export const glossarySlugs = glossaryTerms.map((t) => t.slug);

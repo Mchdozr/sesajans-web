@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { CTABanner } from "@/components/CTABanner";
 import { RelatedContent } from "@/components/RelatedContent";
 import { JsonLd } from "@/components/JsonLd";
-import { faqJsonLd } from "@/lib/seo";
+import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { categories, type ProductCategory } from "@/lib/categories";
@@ -41,6 +41,7 @@ const blogTitles: Record<string, string> = {
   "sahne-aydinlatma-rehberi": "Sahne Aydınlatma Rehberi",
   "truss-planlama-sahne-isigi": "Truss Planlama Rehberi",
   "wash-moving-head-rehberi": "Wash Moving Head Rehberi",
+  "17r-19r-beam-rehberi": "17R ve 19R Beam Rehberi",
 };
 
 export function KeywordHubContent({ data }: { data: KeywordHub }) {
@@ -61,7 +62,16 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
 
   return (
     <>
-      <JsonLd data={faqJsonLd(data.faqs)} />
+      <JsonLd
+        data={[
+          faqJsonLd(data.faqs),
+          webPageJsonLd({
+            title: data.h1,
+            description: data.intro,
+            path: data.path,
+          }),
+        ]}
+      />
       <PageHeaderStatic
         eyebrow={data.eyebrow}
         title={data.h1}
