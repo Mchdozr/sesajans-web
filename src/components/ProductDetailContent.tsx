@@ -113,11 +113,33 @@ export function ProductDetailContent({ slug }: { slug: string }) {
 
             <Reveal delay={0.1}>
               {locale === "tr" && (
-                <aside className="geo-answer mb-6 rounded-2xl border border-brand/30 bg-brand/5 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Kısa cevap
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink">{product.buyerAnswer}</p>
+                <aside className="geo-answer relative mb-6 overflow-hidden rounded-2xl border border-theme bg-surface-elevated">
+                  <span className="absolute inset-y-0 left-0 w-1 bg-brand" aria-hidden />
+                  <div className="p-5 pl-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                        Kısa cevap
+                      </p>
+                      {product.ipRating ? (
+                        <span className="rounded-full border border-brand/40 px-2.5 py-0.5 text-xs font-semibold text-brand">
+                          {product.ipRating}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-ink sm:text-base">
+                      {product.buyerAnswer}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {product.highlights.slice(0, 3).map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-full border border-theme bg-surface px-3 py-1 text-xs text-ink-muted"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </aside>
               )}
               <h2 className="font-display text-2xl font-bold text-ink">{t.productDetail.whatIs}</h2>

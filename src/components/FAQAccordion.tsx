@@ -32,11 +32,14 @@ export function FAQAccordion({
               )}
             />
           </button>
-          {open === i && (
-            <div className="border-t border-theme px-5 py-4 text-sm leading-relaxed text-ink-muted">
-              {item.a}
-            </div>
-          )}
+          <div
+            className={cn(
+              "border-t border-theme px-5 py-4 text-sm leading-relaxed text-ink-muted",
+              open !== i && "hidden",
+            )}
+          >
+            {item.a}
+          </div>
         </div>
       ))}
     </div>

@@ -6,7 +6,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { CTABanner } from "@/components/CTABanner";
 import { RelatedContent } from "@/components/RelatedContent";
 import { JsonLd } from "@/components/JsonLd";
-import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
+import { products } from "@/lib/products";
+import { faqJsonLd, productItemListJsonLd, webPageJsonLd } from "@/lib/seo";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { categories, type ProductCategory } from "@/lib/categories";
@@ -60,6 +61,11 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
     relatedGroups.push({ title: "Keşfet", links: data.relatedPaths });
   }
 
+  const listedProducts = data.productSlugs.flatMap((slug) => {
+    const product = products.find((item) => item.slug === slug);
+    return product ? [{ name: product.name, slug: product.slug }] : [];
+  });
+
   return (
     <>
       <JsonLd
@@ -70,6 +76,7 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
             description: data.intro,
             path: data.path,
           }),
+          ...(listedProducts.length ? [productItemListJsonLd(listedProducts)] : []),
         ]}
       />
       <PageHeaderStatic
@@ -81,15 +88,32 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
 
       <section className="border-b border-theme bg-surface-deep/30">
         <Container className="py-8 sm:py-10">
-          <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-theme sm:aspect-[2.4/1]">
-            <Image
-              src={data.heroImage}
-              alt={data.heroImageAlt}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width:1024px) 100vw, 1120px"
-            />
+          <div className="overflow-hidden rounded-2xl border border-theme bg-surface-elevated">
+            <div className="relative aspect-[16/10] sm:aspect-[2.4/1]">
+              <Image
+                src={data.heroImage}
+                alt={data.heroImageAlt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width:1024px) 100vw, 1120px"
+              />
+            </div>
+            {data.faqs.length > 0 && (
+              <ul className="grid divide-y divide-theme border-t border-theme sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {data.faqs.slice(0, 3).map((faq, index) => (
+                  <li key={faq.q} className="p-4 sm:p-5">
+                    <p className="font-display text-sm font-bold tabular-nums text-brand">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p className="mt-2 font-display text-sm font-bold leading-snug text-ink">
+                      {faq.q}
+                    </p>
+                    <p className="geo-answer mt-2 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </Container>
       </section>

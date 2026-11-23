@@ -46,7 +46,7 @@ export default async function ProductPage({
         data={[
           productJsonLd({
             name: product.name,
-            description: product.excerpt,
+            description: product.buyerAnswer,
             image: product.image,
             slug: product.slug,
             category: categories[product.category].label,
