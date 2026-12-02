@@ -34,6 +34,8 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=Halide+Edip+Ad%C4%B1var+Mah.+G%C3%BCl+2+Sk.+No%3A10%2C+34382+%C5%9Ei%C5%9Fli%2F%C4%B0stanbul%2C+T%C3%BCrkiye",
   locale: "tr-TR",
   foundedYear: 2012,
+  contentRevision: "2026-12-02",
+  contentRevisionLabel: "2 Aralık 2026",
   social: {
     instagram: "https://instagram.com/sesajans",
     linkedin: "https://linkedin.com/company/sesajans",
@@ -108,6 +110,7 @@ export const footerNav = {
     links: [
       { label: "Robot Işık", href: "/robot-isik" },
       { label: "Fiyat / Teklif", href: "/robot-isik-fiyat" },
+      { label: "Sahne Işığı Fiyat", href: "/sahne-isigi-fiyat" },
       { label: "Sahne Işığı", href: "/sahne-isigi" },
       { label: "Molfez / Blinder", href: "/molfez" },
       { label: "DJ Aydınlatma", href: "/dj-aydinlatma" },

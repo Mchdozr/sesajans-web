@@ -648,6 +648,31 @@ export const glossaryTerms: GlossaryTerm[] = [
     ],
     keywords: ["17r nedir", "19r beam", "17r moving head", "19r fiyat", "380w beam"],
   },
+  {
+    slug: "7r-beam-nedir",
+    title: "7R Beam Katalogda Var mı?",
+    seoTitle: "7R, 5R, 10R ve 15R Beam Katalogda Yok",
+    seoDescription:
+      "7R, 5R, 10R ve 15R beam SESAJANS katalogunda yok. Kapalı sahne 380W, kompakt iş LED Beam Wash 150.",
+    definition:
+      "7R, 5R, 10R ve 15R, daha düşük watt’lı deşarj beam sınıflarının pazar adıdır. SESAJANS bu watt sınıflarını satmaz.",
+    sections: [
+      {
+        title: "Ne satılır?",
+        body: "Kapalı sahne beam arayan için Beam King 380, 380W ve 2° beam. Bu 17R/19R bandıdır, 7R değildir. Kompakt DJ ve düğün için LED Beam Wash 150, 7×40W LED’dir. O da 7R lambası değildir.",
+      },
+      {
+        title: "Neden ayrı ürün sayfası yok?",
+        body: "Olmayan ürün için sayfa açmak yanlış eşleme yapar. 7R araması bu nota ve 380W ya da 150W seçeneğine gider.",
+      },
+    ],
+    relatedLinks: [
+      { label: "17R / 19R beam", href: "/beam-sinifi" },
+      { label: "Beam King 380", href: "/urunler/beam-king-380" },
+      { label: "LED Beam Wash 150", href: "/urunler/led-beam-wash-150" },
+    ],
+    keywords: ["7r beam", "5r beam", "10r beam", "15r moving head", "7r fiyat"],
+  },
 ];
 
 export const glossarySlugs = glossaryTerms.map((t) => t.slug);

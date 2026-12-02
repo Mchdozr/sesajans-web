@@ -10,7 +10,7 @@ import { comparisons } from "@/lib/comparisons";
 import { glossaryTerms } from "@/lib/glossary";
 import { keywordHubPaths } from "@/lib/seo-keywords";
 
-const STATIC_LAST_MODIFIED = new Date("2026-11-23");
+const STATIC_LAST_MODIFIED = new Date("2026-12-02");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [

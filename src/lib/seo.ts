@@ -352,6 +352,15 @@ export function productItemListJsonLd(
   };
 }
 
+const videoDurationSeconds: Record<string, number> = {
+  "/products/beam-king-380/video-01.mp4": 21,
+  "/products/beam-king-380/video-02.mp4": 32,
+  "/products/beam-king-380/video-03.mp4": 17,
+  "/products/diamond-line-1240-eco/video-02.mp4": 24,
+};
+
+const videoUploadDate = "2026-10-19";
+
 export function productVideoJsonLd(product: {
   name: string;
   description: string;
@@ -359,15 +368,25 @@ export function productVideoJsonLd(product: {
   slug: string;
   videos: string[];
 }) {
-  return product.videos.map((video, i) => ({
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: product.videos.length > 1 ? `${product.name} — video ${i + 1}` : product.name,
-    description: product.description,
-    contentUrl: `${site.url}${video}`,
-    embedUrl: `${site.url}/urunler/${product.slug}`,
-    thumbnailUrl: `${site.url}${product.image}`,
-  }));
+  return product.videos.map((video, i) => {
+    const seconds = videoDurationSeconds[video];
+    return {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: product.videos.length > 1 ? `${product.name} — video ${i + 1}` : product.name,
+      description: product.description,
+      contentUrl: `${site.url}${video}`,
+      embedUrl: `${site.url}/urunler/${product.slug}`,
+      thumbnailUrl: `${site.url}${product.image}`,
+      uploadDate: videoUploadDate,
+      ...(seconds ? { duration: `PT${seconds}S` } : {}),
+      publisher: {
+        "@type": "Organization",
+        name: site.brand,
+        logo: brandLogoImageObject,
+      },
+    };
+  });
 }
 
 export function articleJsonLd(article: {

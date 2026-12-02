@@ -10,6 +10,7 @@ import { products } from "@/lib/products";
 import { faqJsonLd, productItemListJsonLd, webPageJsonLd } from "@/lib/seo";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 import { categories, type ProductCategory } from "@/lib/categories";
 import type { KeywordHub } from "@/lib/keyword-hubs";
 import type { RelatedLinkGroup } from "@/lib/internal-links";
@@ -83,6 +84,7 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
         eyebrow={data.eyebrow}
         title={data.h1}
         description={data.intro}
+        note={`SESAJANS teknik ekip · ${site.contentRevisionLabel}`}
         breadcrumb={[{ name: data.title, path: data.path }]}
       />
 
@@ -115,6 +117,22 @@ export function KeywordHubContent({ data }: { data: KeywordHub }) {
               </ul>
             )}
           </div>
+          {data.bands && data.bands.length > 0 && (
+            <ul className="mt-4 grid gap-3 lg:grid-cols-3">
+              {data.bands.map((band) => (
+                <li key={band.title}>
+                  <Link
+                    href={band.href}
+                    className="block h-full rounded-2xl border border-theme bg-surface-elevated p-5 transition hover:border-brand/60"
+                  >
+                    <p className="font-display text-lg font-bold text-ink">{band.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{band.text}</p>
+                    <p className="mt-3 text-sm font-semibold text-brand">Ürüne bak</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </Container>
       </section>
 

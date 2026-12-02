@@ -9,12 +9,14 @@ export function PageHeaderStatic({
   title,
   description,
   breadcrumb,
+  note,
   homeLabel = "Ana Sayfa",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   breadcrumb?: { name: string; path: string }[];
+  note?: string;
   homeLabel?: string;
 }) {
   const breadcrumbItems = breadcrumb
@@ -58,6 +60,7 @@ export function PageHeaderStatic({
             {description}
           </p>
         )}
+        {note ? <p className="mt-3 text-sm text-ink-muted">{note}</p> : null}
       </Container>
     </div>
   );

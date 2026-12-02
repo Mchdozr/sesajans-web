@@ -22,6 +22,7 @@ export const keywordHubPaths = [
   "/dis-mekan-robot-isik",
   "/strobe",
   "/led-bar",
+  "/sahne-isigi-fiyat",
 ] as const;
 
 export type KeywordHubPath = (typeof keywordHubPaths)[number];

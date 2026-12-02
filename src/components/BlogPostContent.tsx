@@ -173,6 +173,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
         <Container>
           <div className="blog-content mx-auto max-w-3xl">
             <p className="text-sm text-ink-muted">
+              SESAJANS teknik ekip ·{" "}
               <time dateTime={post.date} suppressHydrationWarning>
                 {new Date(post.date).toLocaleDateString("tr-TR", {
                   year: "numeric",

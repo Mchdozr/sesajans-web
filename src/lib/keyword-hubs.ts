@@ -18,6 +18,7 @@ export type KeywordHub = {
   categorySlugs?: string[];
   relatedBlogSlugs: string[];
   relatedPaths: { label: string; href: string }[];
+  bands?: { title: string; text: string; href: string }[];
 };
 
 export const keywordHubs: KeywordHub[] = [
@@ -181,6 +182,7 @@ export const keywordHubs: KeywordHub[] = [
     ],
     relatedPaths: [
       { label: "Robot ışık hub", href: "/robot-isik" },
+      { label: "Sahne ışığı fiyatı", href: "/sahne-isigi-fiyat" },
       { label: "İletişim / teklif formu", href: "/iletisim" },
       { label: "Kiralama", href: "/kullanim-alanlari/aydinlatma-kiralama" },
     ],
@@ -479,6 +481,7 @@ export const keywordHubs: KeywordHub[] = [
       { label: "Beam King 380", href: "/urunler/beam-king-380" },
       { label: "Beam King IP", href: "/urunler/beam-king-ip" },
       { label: "380 vs IP66 karşılaştırma", href: "/karsilastirma/beam-king-380-vs-ip" },
+      { label: "7R katalogda yok", href: "/sozluk/7r-beam-nedir" },
       { label: "Robot ışık fiyat", href: "/robot-isik-fiyat" },
     ],
   },
@@ -691,6 +694,72 @@ export const keywordHubs: KeywordHub[] = [
       { label: "Diamond Line ve Tornado", href: "/karsilastirma/diamond-line-1240-eco-vs-tornado-ip" },
       { label: "Fuar aydınlatma", href: "/kullanim-alanlari/fuar-lansman" },
       { label: "Teklif al", href: "/iletisim" },
+    ],
+  },
+  {
+    path: "/sahne-isigi-fiyat",
+    slug: "sahne-isigi-fiyat",
+    title: "Sahne Işığı Fiyatı",
+    seoTitle: "Sahne Işığı Fiyatı | Rakamsız Teklif Rehberi",
+    seoDescription:
+      "Sahne aydınlatma fiyatı neden listelenmez? Kapalı beam, dış mekan ve wash için hangi ürün, teklif nasıl çıkar. SESAJANS.",
+    eyebrow: "Fiyat",
+    h1: "Sahne Işığı Fiyatı: Üç Bant, Rakam Yok",
+    intro:
+      "Sahne ışığı fiyatı watt, IP sınıfı ve adetle değişir. SESAJANS liste fiyatı yayınlamaz. Aşağıdaki üç bant, alıcının aradığı işi doğru ürüne bağlar. Güncel bedel tarih, mekân ve adet yazılınca teklif edilir.",
+    heroImage: "/products/wash-3715/image-01.jpg",
+    heroImageAlt: "Wash 3715 sahne boyama ışığı",
+    sections: [
+      {
+        title: "Neden tek rakam yok?",
+        body: "Aynı 380W gövde IP20 ile IP66 arasında aynı fiyata gelmez. Döviz ve stok da haftalık kayar. Sabit rakam eski teklif gibi okunur. Bu sayfa bandı söyler, bedeli formdan ister.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Sahne ışığı fiyatı sitede neden yok?",
+        a: "Adet, IP sınıfı ve stok bedeli değiştirir. Güncel teklif iletişim formundan çıkar.",
+      },
+      {
+        q: "Kapalı salon ile festival aynı bant mı?",
+        a: "Hayır. Kapalı salon IP20 beam veya wash. Festival IP65 veya IP66 ister. İkinci bant daha yüksek yatırım ister.",
+      },
+      {
+        q: "Wash fiyatı beam fiyatı ile aynı mı?",
+        a: "Hayır. Wash alan boyar, beam kolon vurur. Wash 3715 ve LED Beam Wash 150 ayrı kalemdir.",
+      },
+    ],
+    keywords: [
+      "sahne ışığı fiyat",
+      "sahne aydınlatma fiyat",
+      "wash fiyat",
+      "robot boyama ışık fiyat",
+      "sahne ışığı teklif",
+    ],
+    productSlugs: ["beam-king-380", "beam-king-ip", "wash-3715", "led-beam-wash-150"],
+    relatedBlogSlugs: ["moving-head-fiyat-rehberi", "sahne-aydinlatma-butce-2026"],
+    relatedPaths: [
+      { label: "Robot ışık fiyatı", href: "/robot-isik-fiyat" },
+      { label: "17R / 19R beam", href: "/beam-sinifi" },
+      { label: "Dış mekan", href: "/dis-mekan-robot-isik" },
+      { label: "Teklif al", href: "/iletisim" },
+    ],
+    bands: [
+      {
+        title: "Kapalı beam",
+        text: "Beam King 380. 380W, 2° beam, IP20. Konser salonu ve kulüp. Yağmurda kullanılmaz.",
+        href: "/urunler/beam-king-380",
+      },
+      {
+        title: "Dış mekan",
+        text: "Beam King IP. 420W, 1,7° beam, IP66. Festival ve açık hava. Kapalı 380W ile aynı bedel değildir.",
+        href: "/urunler/beam-king-ip",
+      },
+      {
+        title: "Wash",
+        text: "Wash 3715 sahneyi boyar. LED Beam Wash 150 kompakt DJ ve düğün pistidir. İkisi beam değildir.",
+        href: "/urunler/kategori/moving-head-wash",
+      },
     ],
   },
 ];

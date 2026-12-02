@@ -159,9 +159,13 @@ export function Header() {
       { label: t.nav.comparison, href: "/karsilastirma" },
       { label: t.nav.glossary, href: "/sozluk" },
       { label: t.nav.useCases, href: "/kullanim-alanlari" },
+      {
+        label: locale === "tr" ? "Düğün sahne ışığı" : "Wedding stage light",
+        href: "/kullanim-alanlari/dugun-etkinlik",
+      },
       { label: t.nav.faq, href: "/sss" },
     ],
-    [t],
+    [locale, t],
   );
 
   const primaryLinks = useMemo(
@@ -190,8 +194,43 @@ export function Header() {
         image: "/products/beam-king-ip/image-01.webp",
         alt: "Profesyonel sahne aydınlatma teklif",
       },
+      {
+        href: "/beam-sinifi",
+        label: "17R / 19R",
+        hint: "380W kapalı beam",
+        image: "/products/beam-king-380/image-05.jpg",
+        alt: "380W beam sınıfı",
+      },
+      {
+        href: "/dis-mekan-robot-isik",
+        label: locale === "tr" ? "Dış mekan" : "Outdoor",
+        hint: "IP65 / IP66",
+        image: "/products/blinder-800-ip/image-01.jpg",
+        alt: "Dış mekan blinder",
+      },
+      {
+        href: "/strobe",
+        label: "Strobe",
+        hint: "IP65 flaş",
+        image: "/products/strike-pro-ip/image-01.jpg",
+        alt: "Sahne strobe",
+      },
+      {
+        href: "/led-bar",
+        label: "LED bar",
+        hint: "Çizgi ve moving bar",
+        image: "/products/diamond-line-1240-eco/image-01.jpg",
+        alt: "Sahne LED bar",
+      },
+      {
+        href: "/sahne-isigi-fiyat",
+        label: locale === "tr" ? "Sahne ışığı fiyat" : "Stage light quote",
+        hint: locale === "tr" ? "Rakam yok, üç bant" : "Three bands, no list price",
+        image: "/products/wash-3715/image-01.jpg",
+        alt: "Wash sahne ışığı",
+      },
     ],
-    [t],
+    [locale, t],
   );
 
   const productGroups = useMemo(
@@ -211,9 +250,7 @@ export function Header() {
 
   const productsActive =
     pathname.startsWith("/urunler") ||
-    pathname === "/robot-isik" ||
-    pathname === "/robot-isik-fiyat" ||
-    isGroupActive(pathname, [{ label: "", href: "/urunler" }]);
+    productHubCards.some((card) => pathname === card.href);
   const guidesActive = isGroupActive(pathname, guideLinks);
 
   useEffect(() => {
@@ -294,28 +331,27 @@ export function Header() {
               onClose={closeDesktopDropdown}
               panelClassName="w-[42rem]"
             >
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-1.5">
                 {productHubCards.map((card) => (
                   <Link
                     key={card.href}
                     href={card.href}
                     onClick={closeDesktopDropdown}
-                    className="group relative overflow-hidden rounded-xl border border-theme bg-surface-elevated transition-colors hover:border-brand/50"
+                    className="group flex items-center gap-2 rounded-lg border border-theme bg-surface-elevated px-2 py-1.5 transition-colors hover:border-brand/50"
                   >
-                    <div className="relative aspect-[16/9]">
+                    <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded">
                       <Image
                         src={card.image}
-                        alt={card.alt}
+                        alt=""
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="200px"
+                        className="object-cover"
+                        sizes="48px"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-3">
-                        <p className="text-sm font-semibold text-white">{card.label}</p>
-                        <p className="text-[11px] text-white/75">{card.hint}</p>
-                      </div>
-                    </div>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-xs font-semibold text-ink">{card.label}</span>
+                      <span className="block truncate text-[10px] text-ink-muted">{card.hint}</span>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -496,27 +532,21 @@ export function Header() {
                 setMobileSection((current) => (current === "products" ? null : "products"))
               }
             >
-              <div className="mb-2 grid grid-cols-2 gap-2 px-1">
+              <div className="mb-2 grid gap-1 px-1">
                 {productHubCards.map((card) => (
                   <Link
                     key={card.href}
                     href={card.href}
                     onClick={closeMenu}
-                    className="relative overflow-hidden rounded-lg border border-theme"
+                    className="flex items-center gap-2 rounded-lg border border-theme px-2 py-1.5"
                   >
-                    <div className="relative aspect-[16/10]">
-                      <Image
-                        src={card.image}
-                        alt={card.alt}
-                        fill
-                        className="object-cover"
-                        sizes="140px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <p className="absolute inset-x-0 bottom-0 p-2 text-xs font-semibold text-white">
-                        {card.label}
-                      </p>
-                    </div>
+                    <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded">
+                      <Image src={card.image} alt="" fill className="object-cover" sizes="48px" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-xs font-semibold text-ink">{card.label}</span>
+                      <span className="block truncate text-[10px] text-ink-muted">{card.hint}</span>
+                    </span>
                   </Link>
                 ))}
               </div>
