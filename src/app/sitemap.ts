@@ -83,6 +83,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    ...products.flatMap((p) =>
+      (p.videos ?? []).map((_, index) => ({
+        url: `${site.url}/izle/${p.slug}/${index + 1}`,
+        lastModified: STATIC_LAST_MODIFIED,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ),
     ...blogPosts.map((post) => ({
       url: `${site.url}/blog/${post.slug}`,
       lastModified: new Date(post.dateModified ?? post.date),

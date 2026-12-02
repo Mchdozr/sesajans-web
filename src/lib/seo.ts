@@ -319,16 +319,19 @@ export function productVideoJsonLd(product: {
   image: string;
   slug: string;
   videos: string[];
+  watchPath?: string;
 }) {
   return product.videos.map((video, i) => {
     const seconds = videoDurationSeconds[video];
+    const watchPath = product.watchPath ?? `/izle/${product.slug}/${i + 1}`;
+    const part = watchPath.split("/").pop();
     return {
       "@context": "https://schema.org",
       "@type": "VideoObject",
-      name: product.videos.length > 1 ? `${product.name} — video ${i + 1}` : product.name,
+      name: part ? `${product.name} — video ${part}` : product.name,
       description: product.description,
       contentUrl: `${site.url}${video}`,
-      embedUrl: `${site.url}/urunler/${product.slug}`,
+      embedUrl: `${site.url}${watchPath}`,
       thumbnailUrl: `${site.url}${product.image}`,
       uploadDate: videoUploadDate,
       ...(seconds ? { duration: `PT${seconds}S` } : {}),

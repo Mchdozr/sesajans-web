@@ -10,11 +10,17 @@ const AI_CRAWLERS = [
   "Google-Extended",
 ] as const;
 
+const blocked = ["/_next/"] as const;
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" as const })),
+      { userAgent: "*", allow: "/", disallow: [...blocked] },
+      ...AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
+        allow: "/" as const,
+        disallow: [...blocked],
+      })),
     ],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url.replace(/^https:\/\//, ""),

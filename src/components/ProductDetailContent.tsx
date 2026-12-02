@@ -59,6 +59,7 @@ export function ProductDetailContent({ slug }: { slug: string }) {
 
       {hasVideos && (
         <ProductVideoShowcase
+          slug={product.slug}
           videos={product.videos!}
           productName={product.name}
           poster={product.image}
