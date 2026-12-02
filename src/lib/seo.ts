@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { products } from "./products";
 import { site } from "./site";
 
 type SeoInput = {
@@ -136,23 +135,6 @@ export const organizationJsonLd = {
     { "@type": "City", name: "Gaziantep" },
     { "@type": "City", name: "Kocaeli" },
   ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: `${site.brand} profesyonel sahne aydınlatma ürün kataloğu`,
-    url: `${site.url}/urunler`,
-    itemListElement: products.map((product, index) => ({
-      "@type": "Offer",
-      position: index + 1,
-      url: `${site.url}/urunler/${product.slug}`,
-      itemOffered: {
-        "@type": "Product",
-        name: product.name,
-        url: `${site.url}/urunler/${product.slug}`,
-      },
-      availability: "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: site.brand },
-    })),
-  },
   address: {
     "@type": "PostalAddress",
     streetAddress: site.addressLine,
@@ -277,8 +259,6 @@ export function productJsonLd(product: {
   keywords?: string[];
   specs?: ReadonlyArray<{ label: string; value: string }>;
 }) {
-  const about =
-    product.keywords?.map((name) => ({ "@type": "Thing" as const, name })) ?? [];
   const additionalProperty =
     product.specs?.map((spec) => ({
       "@type": "PropertyValue" as const,
@@ -288,49 +268,21 @@ export function productJsonLd(product: {
 
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${site.url}/urunler/${product.slug}#product`,
+    "@type": "ItemPage",
+    "@id": `${site.url}/urunler/${product.slug}#page`,
     name: product.name,
     description: product.description,
     image: `${site.url}${product.image}`,
-    sku: product.slug,
-    mpn: product.slug,
-    brand: { "@id": `${site.url}/#organization`, name: site.brand },
-    category: product.category,
-    ...(additionalProperty.length ? { additionalProperty } : {}),
-    ...(about.length ? { about } : {}),
-    audience: {
-      "@type": "BusinessAudience",
-      audienceType:
-        "Konser, festival, kulüp, TV stüdyosu ve kurumsal etkinlik prodüktörleri",
-    },
     url: `${site.url}/urunler/${product.slug}`,
-    offers: {
-      "@type": "Offer",
-      url: `${site.url}/urunler/${product.slug}`,
-      priceCurrency: "TRY",
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: site.brand },
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        priceCurrency: "TRY",
-        valueAddedTaxIncluded: true,
-        description:
-          "Proje ve adet bazlı satın alma teklifi. Güncel fiyat için iletişim formu veya WhatsApp.",
-      },
-      potentialAction: {
-        "@type": "BuyAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${site.url}/iletisim`,
-          actionPlatform: [
-            "http://schema.org/DesktopWebPlatform",
-            "http://schema.org/MobileWebPlatform",
-          ],
-        },
-        name: "Satın alma ve proje teklifi talebi",
-      },
+    ...(product.keywords?.length ? { keywords: product.keywords.join(", ") } : {}),
+    about: {
+      "@type": "Thing",
+      name: product.name,
+      description: product.description,
+      image: `${site.url}${product.image}`,
+      identifier: product.slug,
+      ...(product.category ? { category: product.category } : {}),
+      ...(additionalProperty.length ? { additionalProperty } : {}),
     },
   };
 }
@@ -500,7 +452,7 @@ export function comparisonJsonLd(comparison: {
     description: comparison.description,
     url: `${site.url}${comparison.path}`,
     about: comparison.productNames.map((name) => ({
-      "@type": "Product",
+      "@type": "Thing",
       name,
     })),
   };
