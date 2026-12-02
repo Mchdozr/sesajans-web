@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Film, Play } from "lucide-react";
+import { Film } from "lucide-react";
 
 type ProductVideoShowcaseProps = {
   slug: string;
@@ -15,7 +14,9 @@ export function ProductVideoShowcase({
   productName,
   poster,
 }: ProductVideoShowcaseProps) {
-  if (!videos.length || !poster) return null;
+  if (!videos.length) return null;
+
+  const [first, ...rest] = videos;
 
   return (
     <section
@@ -30,33 +31,42 @@ export function ProductVideoShowcase({
         <h2 className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">
           {productName} videoları
         </h2>
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          {videos.map((src, index) => (
+        <video
+          src={first}
+          controls
+          playsInline
+          preload="metadata"
+          poster={poster}
+          className="mt-6 aspect-video w-full rounded-2xl bg-black"
+          aria-label={`${productName} video 1`}
+        />
+        {rest.length > 0 && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {rest.map((src, index) => (
+              <video
+                key={src}
+                src={src}
+                controls
+                playsInline
+                preload="metadata"
+                poster={poster}
+                className="aspect-video w-full rounded-2xl bg-black"
+                aria-label={`${productName} video ${index + 2}`}
+              />
+            ))}
+          </div>
+        )}
+        <p className="mt-3 text-sm text-ink-muted">
+          {videos.map((_, index) => (
             <Link
-              key={src}
+              key={index}
               href={`/izle/${slug}/${index + 1}`}
-              className="group relative overflow-hidden rounded-2xl border border-theme"
+              className="mr-4 text-brand hover:underline"
             >
-              <span className="relative block aspect-video">
-                <Image
-                  src={poster}
-                  alt={`${productName} video ${index + 1}`}
-                  fill
-                  className="object-cover transition duration-300 group-hover:scale-105"
-                  sizes="(max-width:768px) 100vw, 360px"
-                />
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center bg-black/35">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
-                  <Play className="h-5 w-5 fill-current" />
-                </span>
-              </span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-sm font-semibold text-white">
-                Video {index + 1}
-              </span>
+              Video {index + 1} izleme sayfası
             </Link>
           ))}
-        </div>
+        </p>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { ProductDetailContent } from "@/components/ProductDetailContent";
 import { JsonLd } from "@/components/JsonLd";
 import { categories } from "@/lib/categories";
 import { products, getProduct } from "@/lib/products";
-import { buildMetadata, faqJsonLd, productJsonLd } from "@/lib/seo";
+import { buildMetadata, faqJsonLd, productJsonLd, productVideoJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -53,6 +53,15 @@ export default async function ProductPage({
             keywords: product.keywords,
             specs: product.specs,
           }),
+          ...(product.videos?.length
+            ? productVideoJsonLd({
+                name: product.name,
+                description: product.excerpt,
+                image: product.image,
+                slug: product.slug,
+                videos: product.videos,
+              })
+            : []),
           faqJsonLd(product.faqs),
         ]}
       />

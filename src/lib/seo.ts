@@ -320,6 +320,7 @@ export function productVideoJsonLd(product: {
   slug: string;
   videos: string[];
   watchPath?: string;
+  embedPath?: string;
 }) {
   return product.videos.map((video, i) => {
     const seconds = videoDurationSeconds[video];
@@ -331,7 +332,7 @@ export function productVideoJsonLd(product: {
       name: part ? `${product.name} — video ${part}` : product.name,
       description: product.description,
       contentUrl: `${site.url}${video}`,
-      embedUrl: `${site.url}${watchPath}`,
+      embedUrl: `${site.url}${product.embedPath ?? watchPath}`,
       thumbnailUrl: `${site.url}${product.image}`,
       uploadDate: videoUploadDate,
       ...(seconds ? { duration: `PT${seconds}S` } : {}),
